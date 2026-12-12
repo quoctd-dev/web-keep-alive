@@ -1,0 +1,24 @@
+﻿name: Web Keep-Alive
+
+on:
+  schedule:
+    # Runs at minute 0, 13, 26, 39, 52 every hour (max 13m gap)
+    - cron: '*/13 * * * *'
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping all services
+        run: |
+          URLS=(
+            "https://stk-web-tb5x.onrender.com/api/health"
+            # Add more URLs here:
+            # "https://another-app.onrender.com/api/health"
+          )
+
+          for url in "${URLS[@]}"; do
+            code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 30 "$url" || echo "ERR")
+            echo "$url -> HTTP $code"
+          done
