@@ -14,6 +14,7 @@ jobs:
         run: |
           URLS=(
             "https://stk-web-tb5x.onrender.com/api/health"
+            "https://qtech-ohdy.onrender.com/api/health"
             # Add more URLs here:
             # "https://another-app.onrender.com/api/health"
           )
